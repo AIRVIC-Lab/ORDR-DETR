@@ -1,0 +1,31 @@
+[workspace]
+authors = ["AIRVIC-Lab"]
+channels = ["conda-forge"]
+name = "ordr-detr"
+platforms = ["linux-64"]
+version = "0.1.0"
+requires-pixi = ">=0.73,<1.0"
+
+[activation.env]
+TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
+
+[tasks]
+build = "python -m build"
+train = "python tools/train.py"
+evaluate = "python tools/test.py"
+
+[dependencies]
+python = "3.10.*"
+numpy = ">=1.24,<2"
+setuptools = ">=68"
+wheel = "*"
+python-build = "*"
+
+[pypi-dependencies]
+torch = { url = "https://download.pytorch.org/whl/cu121/torch-2.1.0%2Bcu121-cp310-cp310-linux_x86_64.whl#sha256=0d4e8c52a1fcf5ed6cfc256d9a370fcf4360958fc79d0b08a51d55e70914df46" }
+torchvision = { url = "https://download.pytorch.org/whl/cu121/torchvision-0.16.0%2Bcu121-cp310-cp310-linux_x86_64.whl#sha256=e76e78d0ad43636c9884b3084ffaea8a8b61f21129fbfa456a5fe734f0affea9" }
+mmcv = { url = "https://download.openmmlab.com/mmcv/dist/cu121/torch2.1.0/mmcv-2.1.0-cp310-cp310-manylinux1_x86_64.whl#sha256=a95a64e12fa88c568d4384e6d5f42230e9e407e2b052f0b8da2ef859dc079b53" }
+mmengine = "==0.9.1"
+mmdet = "==3.2.0"
+mmrotate = { git = "https://github.com/open-mmlab/mmrotate.git", rev = "3ff004eb21ea040455b5585db229edba4037f1bf" }
+ordr-detr = { path = ".", editable = true }
